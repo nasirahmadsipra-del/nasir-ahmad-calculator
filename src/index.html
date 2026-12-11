@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan and EMI Calculator (PKR)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Loan and EMI Calculator</h1>
+    <p class="sub">For fixed rate loans in Pakistani rupees (PKR). Nothing you enter leaves this device.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">Your loan</h2>
+      <form id="loan-form" novalidate>
+        <div class="field">
+          <label for="amount">Loan amount (PKR)</label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000,000" aria-describedby="amount-error">
+          <p class="error" id="amount-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="rate">Annual interest rate (%)</label>
+          <input id="rate" name="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12" aria-describedby="rate-error">
+          <p class="error" id="rate-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="period">Loan period</label>
+          <div class="inline">
+            <input id="period" name="period" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5" aria-describedby="period-error">
+            <select id="unit" name="unit" aria-label="Loan period unit">
+              <option value="years" selected>Years</option>
+              <option value="months">Months</option>
+            </select>
+          </div>
+          <p class="error" id="period-error" role="alert"></p>
+        </div>
+        <div class="buttons">
+          <button type="submit" id="calculate" class="primary">Calculate</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading">Results</h2>
+      <p class="stale" id="stale-note" hidden>Inputs changed. Press Calculate to update.</p>
+      <dl class="figures">
+        <div><dt>Monthly instalment</dt><dd id="out-emi"></dd></div>
+        <div><dt>Total interest</dt><dd id="out-interest"></dd></div>
+        <div><dt>Total payable</dt><dd id="out-total"></dd></div>
+      </dl>
+      <p class="disclaimer">Estimate only. Your lender's offer letter is the binding figure.</p>
+      <p class="small">Fees, taxes and insurance are not included.</p>
+
+    </section>
+
+    <section class="card" id="position-card" aria-labelledby="position-heading">
+      <h2 id="position-heading">Where do I stand?</h2>
+      <div class="save">
+        <div class="field">
+          <label for="after">After instalment number</label>
+          <input id="after" type="text" inputmode="numeric" autocomplete="off" aria-describedby="after-error">
+        </div>
+        <button type="button" id="show-position">Show position</button>
+      </div>
+      <p class="error" id="after-error" role="alert"></p>
+      <dl class="figures" id="position-results" hidden>
+        <div><dt>Balance remaining</dt><dd id="pos-balance"></dd></div>
+        <div><dt>Principal repaid so far</dt><dd id="pos-principal"></dd></div>
+        <div><dt>Interest paid so far</dt><dd id="pos-interest"></dd></div>
+      </dl>
+    </section>
+
+    <section class="card" id="schedule-card" hidden aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Repayment schedule</h2>
+      <p class="small" id="rounding-note" hidden>The final instalment is adjusted for rounding so the balance ends at zero.</p>
+      <div class="table-wrap">
+        <table id="schedule">
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Instalment</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Balance</th></tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="compare-card" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare offers</h2>
+      <div class="save">
+        <div class="field">
+          <label for="lender">Lender name (optional)</label>
+          <input id="lender" type="text" autocomplete="off" placeholder="e.g. Bank A" aria-describedby="save-message">
+        </div>
+        <button type="button" id="save">Save to comparison</button>
+      </div>
+      <p class="error" id="save-message" role="alert"></p>
+
+      <p class="small" id="compare-empty">No offers saved yet. Calculate a loan and press Save to comparison. You can compare up to 3.</p>
+      <div class="table-wrap" id="compare-wrap" hidden>
+        <table id="compare">
+          <thead>
+            <tr><th scope="col">Lender</th><th scope="col">Amount (PKR)</th><th scope="col">Rate</th><th scope="col">Period</th><th scope="col">Monthly instalment</th><th scope="col">Total interest</th><th scope="col">Total payable</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small">Offers are kept only until you close or reload this page.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Estimates for a standard reducing balance loan with a fixed rate. This tool cannot approve, reject or apply for a loan.</p>
+  </footer>
+
+  <script src="loan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
